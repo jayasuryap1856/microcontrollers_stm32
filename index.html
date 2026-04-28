@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UE22EE252B — ISA 2 Question Bank</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #141720;
+    --surface2: #1c2030;
+    --border: #252a3a;
+    --accent: #4f8ef7;
+    --accent2: #f7c94f;
+    --accent3: #5af77a;
+    --danger: #f74f6a;
+    --text: #e8eaf0;
+    --muted: #6b738a;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0d1528 0%, #141a2e 50%, #0d1020 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 32px 24px;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--border);
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    max-width: 960px;
+    margin: 24px auto 0;
+    padding: 0 32px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .tab-btn.mcq.active { background: var(--accent2); border-color: var(--accent2); color: #111; }
+
+  main {
+    max-width: 960px;
+    margin: 32px auto 0;
+    padding: 0 32px;
+  }
+
+  .section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+  }
+
+  /* ---- 4-marker cards ---- */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .q-card:hover { border-color: #2e3550; }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 22px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .q-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.25);
+    border-radius: 6px;
+    padding: 4px 9px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .q-text {
+    font-size: 14px;
+    line-height: 1.65;
+    flex: 1;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .toggle-icon {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.25s;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .q-card.open .toggle-icon { transform: rotate(180deg); }
+
+  .q-answer {
+    display: none;
+    border-top: 1px solid var(--border);
+    background: var(--surface2);
+    padding: 22px 22px 22px 56px;
+  }
+
+  .q-card.open .q-answer { display: block; }
+
+  .ans-section {
+    margin-bottom: 18px;
+  }
+
+  .ans-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 8px;
+  }
+
+  .ans-body {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #c8ccd8;
+  }
+
+  .ans-body strong { color: var(--text); font-weight: 600; }
+
+  .formula-box {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    background: rgba(79,142,247,0.07);
+    border: 1px solid rgba(79,142,247,0.18);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    color: var(--accent2);
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+
+  .step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+
+  .step-n {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-text { font-size: 13.5px; line-height: 1.7; color: #c8ccd8; }
+
+  /* ---- MCQ ---- */
+  .mcq-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+
+  .mcq-q {
+    display: flex;
+    gap: 14px;
+    padding: 18px 22px;
+    align-items: flex-start;
+  }
+
+  .mcq-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    background: rgba(247,201,79,0.1);
+    border: 1px solid rgba(247,201,79,0.25);
+    border-radius: 6px;
+    padding: 4px 9px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .mcq-text { font-size: 14px; line-height: 1.6; flex: 1; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 22px 16px 56px;
+  }
+
+  .opt {
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: #c8ccd8;
+    cursor: pointer;
+    transition: all 0.15s;
+    line-height: 1.45;
+  }
+
+  .opt:hover { border-color: var(--accent2); color: var(--text); }
+  .opt.correct { background: rgba(90,247,122,0.12); border-color: var(--accent3); color: var(--accent3); }
+  .opt.wrong { background: rgba(247,79,106,0.1); border-color: var(--danger); color: var(--danger); }
+
+  .mcq-explain {
+    display: none;
+    padding: 14px 22px 18px 56px;
+    border-top: 1px solid var(--border);
+    background: var(--surface2);
+    font-size: 13px;
+    line-height: 1.7;
+    color: #aab0c8;
+  }
+
+  .mcq-explain.show { display: block; }
+  .mcq-explain strong { color: var(--accent3); }
+
+  /* score bar */
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 28px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+
+  .score-num { color: var(--accent2); font-size: 20px; font-weight: 700; }
+  .score-label { color: var(--muted); font-size: 10px; letter-spacing: 1px; }
+  .reset-btn {
+    margin-left: auto;
+    padding: 7px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+  .hidden { display: none; }
+
+  @media(max-width:600px){
+    header { padding: 18px 16px; }
+    main { padding: 0 16px; }
+    .tabs { padding: 0 16px; }
+    .options-grid { grid-template-columns: 1fr; padding-left: 22px; }
+    .q-answer { padding-left: 22px; }
+    .mcq-explain { padding-left: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="logo">UE22EE252B · Microcontrollers</div>
+      <h1 style="margin-top:6px">ISA 2 — Question Bank</h1>
+    </div>
+    <span class="badge">Units 3 &amp; 4</span>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('four')">4-Mark Questions</button>
+  <button class="tab-btn mcq" onclick="showTab('mcq')">MCQs (1–2 Marks)</button>
+</div>
+
+<main>
+
+<!-- ============================== 4-MARKERS ============================== -->
+<div id="tab-four">
+  <p class="section-title">4-Mark Questions — click to reveal detailed answers</p>
+
+  <!-- Q1 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-number">Q1</span>
+      <span class="q-text">Explain the up/down mode of Timer_A. How is it used to generate dead time for H-bridge control? Derive the expression for dead time.</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="q-answer">
+      <div class="ans-section">
+        <div class="ans-label">Concept</div>
+        <div class="ans-body">
+          The <strong>up/down mode</strong> is selected by setting MCx = 11. The timer counts <strong>up</strong> from 0 to TACCR0, then counts <strong>down</strong> back to 0, creating a symmetric triangle-wave counter.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Interrupt Flags</div>
+        <div class="ans-body">
+          <div class="step"><div class="step-n">1</div><div class="step-text"><strong>TACCR0 CCIFG</strong> is set when the count transitions from (TACCR0 − 1) → TACCR0 (top of ramp).</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-text"><strong>TAIFG</strong> is set when the count transitions from 0001h → 0000h (bottom of ramp).</div></div>
+          Both flags occur once per period, separated by half the period.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Dead-Time Generation</div>
+        <div class="ans-body">
+          In an H-bridge, the two gate signals on the same leg must <strong>never be high simultaneously</strong> (shoot-through). Two capture/compare registers are set at slightly different levels:<br><br>
+          — <strong>TACCR1</strong> (higher value) → drives Output Mode 6 (Toggle/Set) → upper switch gate<br>
+          — <strong>TACCR2</strong> (lower value) → drives Output Mode 2 (Toggle/Reset) → lower switch gate<br><br>
+          As the counter ramps up, TACCR2 triggers first (lower switch turns OFF), then TACCR1 triggers (upper switch turns ON). This gap is the dead time.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Formula</div>
+        <div class="formula-box">t_dead = t_timer × (TACCR1 − TACCR2)
+
+where t_timer = 1 / f_clock  (period of one timer clock tick)
+TACCR1 > TACCR2 by the required dead-band count</div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Important Note</div>
+        <div class="ans-body">TACCRx registers are <strong>not buffered</strong>. Any write takes effect immediately, so software must ensure consistent updates to avoid glitches in dead time.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-number">Q2</span>
+      <span class="q-text">Explain the four operating modes of Timer_A with diagrams of counter behaviour and flag generation for each mode.</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="q-answer">
+      <div class="ans-section">
+        <div class="ans-label">Mode 0 — Stop (MCx = 00)</div>
+        <div class="ans-body">The timer is halted. TAR holds its value. No interrupts are generated. Used to freeze the timer for reconfiguration.</div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Mode 1 — Up (MCx = 01)</div>
+        <div class="ans-body">
+          TAR counts 0 → TACCR0, then resets to 0 and repeats. Period = <strong>(TACCR0 + 1) × t_clock</strong>.<br>
+          • TACCR0 CCIFG set at the peak (TAR = TACCR0).<br>
+          • TAIFG set when TAR wraps from TACCR0 → 0.<br>
+          If TAR &gt; TACCR0 when mode is selected, timer immediately resets to 0.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Mode 2 — Continuous (MCx = 10)</div>
+        <div class="ans-body">
+          TAR counts 0 → 0FFFFh, then wraps to 0. Period = <strong>2<sup>16</sup> × t_clock = 65536 × t_clock</strong>.<br>
+          • TAIFG set when TAR overflows from 0FFFFh → 0.<br>
+          • TACCR0 acts like any other CCR (not special). Used for software-defined periods via ISR.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Mode 3 — Up/Down (MCx = 11)</div>
+        <div class="ans-body">
+          TAR counts 0 → TACCR0 → 0 symmetrically. Period = <strong>2 × TACCR0 × t_clock</strong>.<br>
+          • TACCR0 CCIFG set at the peak.<br>
+          • TAIFG set at the bottom (0). Flags are separated by half a period.<br>
+          Count direction is latched; clearing TACLR resets direction to up.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-number">Q3</span>
+      <span class="q-text">Explain capture mode in Timer_A. How is synchronisation handled? What is the COV bit?</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="q-answer">
+      <div class="ans-section">
+        <div class="ans-label">Capture Mode Basics</div>
+        <div class="ans-body">
+          Capture mode is enabled by setting <strong>CAP = 1</strong> in TACCTLx.<br>
+          When the selected edge occurs on the input (CCIxA or CCIxB, chosen by CCISx bits), two things happen atomically:
+          <div class="step" style="margin-top:10px"><div class="step-n">1</div><div class="step-text">The current value of TAR is <strong>latched into TACCRx</strong>.</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-text">The <strong>CCIFG flag</strong> is set, optionally triggering an interrupt.</div></div>
+          Used for frequency measurement, period measurement, and event timing.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Edge Selection (CMx bits)</div>
+        <div class="ans-body">
+          CMx = 00 → No capture<br>
+          CMx = 01 → Capture on <strong>rising edge</strong><br>
+          CMx = 10 → Capture on <strong>falling edge</strong><br>
+          CMx = 11 → Capture on <strong>both edges</strong>
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Synchronisation — SCS bit</div>
+        <div class="ans-body">
+          The capture input is <strong>asynchronous</strong> to the timer clock. If a capture event occurs between two clock edges, a race condition can corrupt the captured value.<br><br>
+          Setting <strong>SCS = 1</strong> synchronises the capture: the latch waits until the <strong>next rising edge</strong> of the timer clock before copying TAR. This adds at most one clock cycle of latency but guarantees correctness.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Overflow — COV bit</div>
+        <div class="ans-body">
+          If a second capture occurs <strong>before software has read</strong> the first TACCRx value, the <strong>COV (Capture Overflow) bit</strong> is set in TACCTLx. This signals that a capture was lost. COV must be <strong>cleared in software</strong> — it is not auto-cleared.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-number">Q4</span>
+      <span class="q-text">Explain compare mode and PWM generation using Timer_A output units. List the output modes and explain modes 3, 6, and 7.</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="q-answer">
+      <div class="ans-section">
+        <div class="ans-label">Compare Mode Basics</div>
+        <div class="ans-body">
+          Compare mode is selected when <strong>CAP = 0</strong>. In this mode TACCRx holds a reference value. When TAR counts to TACCRx, the CCIFG flag is set and the associated output unit changes state according to the selected output mode (OUTMODx bits).
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Output Modes (OUTMODx)</div>
+        <div class="ans-body">
+          Mode 0 — Output: output level = OUT bit (direct software control)<br>
+          Mode 1 — Set: output set when TAR = TACCRx<br>
+          Mode 2 — <strong>Toggle/Reset</strong>: toggle at TACCRx, reset at TACCR0<br>
+          Mode 3 — <strong>Set/Reset</strong>: set at TACCRx, reset at TACCR0<br>
+          Mode 4 — Toggle: toggles at each TACCRx match<br>
+          Mode 5 — Reset: output reset when TAR = TACCRx<br>
+          Mode 6 — <strong>Toggle/Set</strong>: toggle at TACCRx, set at TACCR0<br>
+          Mode 7 — <strong>Reset/Set</strong>: reset at TACCRx, set at TACCR0
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">PWM Example (Mode 7 — most common)</div>
+        <div class="ans-body">
+          In Up mode with Mode 7:<br>
+          — Output is <strong>SET at TACCR0</strong> (TAR wraps to 0)<br>
+          — Output is <strong>RESET at TACCRx</strong> (duty-cycle point)<br>
+          <div class="formula-box">Duty cycle = TACCRx / (TACCR0 + 1) × 100%
+PWM frequency = f_clock / (TACCR0 + 1)</div>
+          Changing TACCRx in software varies duty cycle with no CPU load.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Dead-time pair (Modes 2 &amp; 6)</div>
+        <div class="ans-body">Mode 6 (Toggle/Set) on TACCR1 and Mode 2 (Toggle/Reset) on TACCR2 produce complementary PWM with dead time as described in Q1.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-number">Q5</span>
+      <span class="q-text">Explain the ADC10 conversion formula, reference voltage options, and how the digital output is calculated for a given input. Include a worked numerical example.</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="q-answer">
+      <div class="ans-section">
+        <div class="ans-label">ADC Core</div>
+        <div class="ans-body">The ADC10 is a <strong>10-bit successive approximation register (SAR)</strong> ADC. The output NADC is stored in ADC10MEM as a 10-bit value (0 to 1023 = 0x000 to 0x3FF).</div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Conversion Formula</div>
+        <div class="formula-box">NADC = 1023 × (Vin − VR−) / (VR+ − VR−)
+
+VR+ = positive reference (upper limit → full scale 0x3FF)
+VR− = negative reference (lower limit → zero output)</div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Reference Options</div>
+        <div class="ans-body">
+          <strong>Internal reference</strong>: REFON = 1<br>
+          — REF2_5V = 1 → VR+ = 2.5 V<br>
+          — REF2_5V = 0 → VR+ = 1.5 V<br>
+          <strong>External reference</strong>: pins A4 (VR+) and A3 (VR−)<br>
+          <strong>VCC reference</strong>: VR+ = VCC, VR− = VSS (GND)
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Worked Example (from PYQ)</div>
+        <div class="ans-body">
+          VR+ = 3 V (external), VR− = 1.5 V (external), Vin = 2 V<br>
+          <div class="formula-box">NADC = 1023 × (2 − 1.5) / (3 − 1.5)
+       = 1023 × 0.5 / 1.5
+       = 1023 × 0.3333
+       = 341 (decimal)
+       = 0x155</div>
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Output Format</div>
+        <div class="ans-body">Results can be in <strong>straight binary</strong> (default) or <strong>2s-complement</strong> format, selected via the DF bit in ADC10CTL1.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-number">Q6</span>
+      <span class="q-text">Explain the Data Transfer Controller (DTC) of the ADC10. How does it work, and what must be ensured before configuring it?</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="q-answer">
+      <div class="ans-section">
+        <div class="ans-label">Purpose of DTC</div>
+        <div class="ans-body">The DTC allows conversion results to be <strong>automatically transferred from ADC10MEM to any SRAM location</strong> without CPU intervention, enabling background data collection.</div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">How it Works</div>
+        <div class="ans-body">
+          <div class="step"><div class="step-n">1</div><div class="step-text">Enable DTC by writing a non-zero value to <strong>ADC10DTC1</strong> (number of transfers).</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-text">Set the destination start address in <strong>ADC10SA</strong>.</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-text">Each time a conversion completes, the DTC automatically copies ADC10MEM → [ADC10SA].</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-text">The <strong>internal address pointer increments by 2</strong> (word-addressed) and the <strong>internal transfer counter decrements by 1</strong> after each transfer.</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-text">The CPU is <strong>halted for 1 MCLK cycle</strong> per transfer to avoid bus contention.</div></div>
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Critical Prerequisite</div>
+        <div class="ans-body">
+          The DTC must <strong>not be configured while a conversion is active</strong>. The correct sequence is:
+          <div class="formula-box">BIC.W  #ENC, &ADC10CTL0   ; Clear ENC (stop conversions)
+busy_test:
+BIT.W  #BUSY, &ADC10CTL1  ; Test BUSY flag
+JNZ    busy_test           ; Wait until not busy
+MOV.W  #addr, &ADC10SA    ; Safe to set destination
+MOV.B  #n,    &ADC10DTC1  ; Set transfer count</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-number">Q7</span>
+      <span class="q-text">Explain UART baud rate generation in low-frequency mode. Derive UCBRx and UCBRSx. Calculate the bit timing error for a given bit number.</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="q-answer">
+      <div class="ans-section">
+        <div class="ans-label">Low-Frequency Mode (UCOS16 = 0)</div>
+        <div class="ans-body">
+          The USCI divides BRCLK by UCBRx plus modulation. The ideal ratio N = fBRCLK / Baud.
+          <div class="formula-box">UCBRx  = INT(N)              ← integer part (prescaler)
+UCBRSx = ROUND((N − INT(N)) × 8)  ← modulator (0–7)</div>
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Bit Timing (low-freq)</div>
+        <div class="ans-body">
+          For bit i (starting bit = 0), the actual bit period Tbit[i] is either (UCBRx / fBRCLK) or ((UCBRx+1) / fBRCLK) depending on the modulator pattern for that bit.
+          <div class="formula-box">EOB[i] = sum of Tbit[0] + Tbit[1] + ... + Tbit[i]
+Error% = (EOB_actual[i] − EOB_ideal[i]) × Baud × 100</div>
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Worked Example (from PYQ)</div>
+        <div class="ans-body">
+          Baud = 9600, EOB for bit 3 measured = 410 µs<br>
+          <div class="formula-box">EOB_ideal[3] = 4 / 9600 = 416.67 µs
+Error% = (410e-6 − 416.67e-6) × 9600 × 100
+       = (−6.67e-6) × 9600 × 100
+       = −6.4%</div>
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">UCBRx Calculation Example (from PYQ)</div>
+        <div class="ans-body">
+          fBRCLK = 500 kHz, Baud = 38400<br>
+          <div class="formula-box">N = 500000 / 38400 = 13.02
+UCBRx = INT(13.02) = 13</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-number">Q8</span>
+      <span class="q-text">Explain UART oversampling baud rate mode. What is UCOS16? How are UCBRx, UCBRFx and UCBRSx set? What is the advantage?</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="q-answer">
+      <div class="ans-section">
+        <div class="ans-label">Oversampling Mode (UCOS16 = 1)</div>
+        <div class="ans-body">
+          Enabled when UCOS16 = 1. The USCI first generates <strong>BITCLK16</strong> (16× the bit clock), then divides it further. This gives much finer resolution.
+          Maximum usable baud rate = <strong>fBRCLK / 16</strong>.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Settings</div>
+        <div class="formula-box">N = fBRCLK / Baud
+
+UCBRx  = INT(N / 16)             ← first prescaler
+UCBRFx = ROUND((N/16 − INT(N/16)) × 16)  ← BITCLK16 modulator (0–15)
+UCBRSx = ROUND((N − INT(N)) × 8) ← BITCLK modulator (0–7)</div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Advantage</div>
+        <div class="ans-body">
+          The oversampling architecture provides <strong>1/16th of a BRCLK period resolution</strong> for each bit, dramatically reducing the maximum bit timing error compared to low-frequency mode. This allows reliable communication at higher baud rates relative to the clock speed.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Timing Formula</div>
+        <div class="formula-box">T_bit[i] = (1/fBRCLK) × (UCBRx×16 + UCBRFx + m_UCBRSx[i])</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-number">Q9</span>
+      <span class="q-text">Explain the TAIV interrupt vector register. How are multiple Timer_A interrupt sources handled efficiently?</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="q-answer">
+      <div class="ans-section">
+        <div class="ans-label">Two Interrupt Vectors</div>
+        <div class="ans-body">
+          <strong>TACCR0 interrupt vector</strong> — dedicated to TACCR0 CCIFG only. Highest priority. Auto-cleared on entry to the ISR.<br><br>
+          <strong>TAIV interrupt vector</strong> — shared by TACCR1 CCIFG, TACCR2 CCIFG, and TAIFG. Lower priority.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">TAIV Register Values</div>
+        <div class="ans-body">
+          <div class="formula-box">TAIV = 0x00  → No interrupt pending
+TAIV = 0x02  → TACCR1 CCIFG (highest among shared)
+TAIV = 0x04  → TACCR2 CCIFG
+TAIV = 0x0A  → TAIFG (overflow)</div>
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Auto-Clear Mechanism</div>
+        <div class="ans-body">
+          Any <strong>read or write access to TAIV</strong> automatically clears the highest-priority pending interrupt flag. Software simply reads TAIV and uses its value in a switch/add-PC jump table. If TACCR1 and TACCR2 are both pending:<br>
+          1. ISR reads TAIV → gets 0x02 (TACCR1), clears TACCR1 CCIFG.<br>
+          2. After RETI, TACCR2 CCIFG re-triggers the ISR immediately.
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Why This Matters</div>
+        <div class="ans-body">This design allows a single ISR to efficiently serve multiple compare events without polling flags, and without missing any interrupt.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" onclick="toggle(this)">
+    <div class="q-header">
+      <span class="q-number">Q10</span>
+      <span class="q-text">Explain the C2000 Comparator Subsystem (CMPSS). Why is it preferred over ADC-based fault detection? What are its key advantages?</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="q-answer">
+      <div class="ans-section">
+        <div class="ans-label">What is CMPSS?</div>
+        <div class="ans-body">The Comparator Subsystem (CMPSS) is a dedicated analog-digital co-processor on C2000 MCUs. Up to <strong>eight CMPSS modules</strong> are available, each with <strong>two comparators</strong> for simultaneous high and low detection. Each comparator has an internal 12-bit DAC that sets the threshold.</div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Advantages Over ADC-based Fault Detection</div>
+        <div class="ans-body">
+          <div class="step"><div class="step-n">1</div><div class="step-text"><strong>Zero CPU overhead</strong>: Once configured, the pin is continuously monitored. No ISR or polling needed.</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-text"><strong>Minimal latency</strong>: The comparator has no trigger requirement or sample time — it is a purely analog circuit, continuously comparing. ADC must wait for a trigger and conversion time.</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-text"><strong>Direct PWM Trip Zone connection</strong>: The CMPSS output ties directly into ePWM Trip Zone hardware. The PWM output state changes with zero software overhead — no ISR processing required.</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-text"><strong>No clock dependence</strong>: Being a purely analog circuit, the comparator response is asynchronous, giving the fastest possible fault-to-output-change path.</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-text"><strong>Simultaneous high &amp; low detection</strong>: Two comparators per module detect both overshoot and undershoot together.</div></div>
+        </div>
+      </div>
+      <div class="ans-section">
+        <div class="ans-label">Application</div>
+        <div class="ans-body">Overcurrent protection in motor drives and power converters — when phase current exceeds the DAC threshold, the PWM gate signals are immediately killed without software intervention.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end tab-four -->
+
+<!-- ============================== MCQs ============================== -->
+<div id="tab-mcq" class="hidden">
+
+  <div class="score-bar">
+    <div>
+      <div class="score-num" id="score-display">0 / 0</div>
+      <div class="score-label">CORRECT / ATTEMPTED</div>
+    </div>
+    <button class="reset-btn" onclick="resetMCQ()">↺ Reset All</button>
+  </div>
+
+  <p class="section-title" style="border-color:var(--accent2)">MCQs — select an option to check your answer</p>
+
+  <!-- MCQ 1 -->
+  <div class="mcq-card" id="mcq1">
+    <div class="mcq-q">
+      <span class="mcq-number">M1</span>
+      <span class="mcq-text">Which of the following is NOT a valid clock source for Timer_A?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq1',this,'a')">A) ACLK</div>
+      <div class="opt" onclick="checkMCQ('mcq1',this,'b')">B) SMCLK</div>
+      <div class="opt correct-ans" data-correct="c" onclick="checkMCQ('mcq1',this,'c')">C) MCLK</div>
+      <div class="opt" onclick="checkMCQ('mcq1',this,'d')">D) INCLK</div>
+    </div>
+    <div class="mcq-explain" id="mcq1-exp">
+      <strong>Answer: C — MCLK.</strong> Timer_A clock sources are ACLK, SMCLK, and two external sources (TACLK and INCLK). MCLK is the CPU clock and is NOT available as a Timer_A clock source.
+    </div>
+  </div>
+
+  <!-- MCQ 2 -->
+  <div class="mcq-card" id="mcq2">
+    <div class="mcq-q">
+      <span class="mcq-number">M2</span>
+      <span class="mcq-text">In Timer_A up mode with TACCR0 = 999, how many timer clock cycles are in one period?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq2',this,'a')">A) 999</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq2',this,'b')">B) 1000</div>
+      <div class="opt" onclick="checkMCQ('mcq2',this,'c')">C) 998</div>
+      <div class="opt" onclick="checkMCQ('mcq2',this,'d')">D) 1024</div>
+    </div>
+    <div class="mcq-explain" id="mcq2-exp">
+      <strong>Answer: B — 1000.</strong> In up mode, the timer counts from 0 to TACCR0 inclusive. Number of counts = TACCR0 + 1 = 999 + 1 = 1000.
+    </div>
+  </div>
+
+  <!-- MCQ 3 -->
+  <div class="mcq-card" id="mcq3">
+    <div class="mcq-q">
+      <span class="mcq-number">M3</span>
+      <span class="mcq-text">In continuous mode, the TAIFG flag is set when the timer counts from:</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq3',this,'a')">A) TACCR0 to 0</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq3',this,'b')">B) 0FFFFh to 0</div>
+      <div class="opt" onclick="checkMCQ('mcq3',this,'c')">C) 0 to TACCR0</div>
+      <div class="opt" onclick="checkMCQ('mcq3',this,'d')">D) TACCR1 to TACCR0</div>
+    </div>
+    <div class="mcq-explain" id="mcq3-exp">
+      <strong>Answer: B.</strong> In continuous mode the timer counts all the way to 0FFFFh and wraps to 0. TAIFG is set on that 0FFFFh→0 overflow.
+    </div>
+  </div>
+
+  <!-- MCQ 4 -->
+  <div class="mcq-card" id="mcq4">
+    <div class="mcq-q">
+      <span class="mcq-number">M4</span>
+      <span class="mcq-text">What is the period of Timer_A in continuous mode with a clock of 8 MHz? (TACCR0 is irrelevant)</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq4',this,'a')">A) 4.096 ms</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq4',this,'b')">B) 8.192 ms</div>
+      <div class="opt" onclick="checkMCQ('mcq4',this,'c')">C) 16.384 ms</div>
+      <div class="opt" onclick="checkMCQ('mcq4',this,'d')">D) 1.024 ms</div>
+    </div>
+    <div class="mcq-explain" id="mcq4-exp">
+      <strong>Answer: B — 8.192 ms.</strong> Continuous mode period = 2<sup>16</sup> / f_clock = 65536 / 8,000,000 = 8.192 ms.
+    </div>
+  </div>
+
+  <!-- MCQ 5 -->
+  <div class="mcq-card" id="mcq5">
+    <div class="mcq-q">
+      <span class="mcq-number">M5</span>
+      <span class="mcq-text">Setting SCS = 1 in TACCTLx:</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq5',this,'a')">A) Selects capture on both edges</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq5',this,'b')">B) Synchronises the capture with the next timer clock edge</div>
+      <div class="opt" onclick="checkMCQ('mcq5',this,'c')">C) Clears the capture overflow flag</div>
+      <div class="opt" onclick="checkMCQ('mcq5',this,'d')">D) Stops the timer during capture</div>
+    </div>
+    <div class="mcq-explain" id="mcq5-exp">
+      <strong>Answer: B.</strong> The capture input is asynchronous; SCS = 1 synchronises the latch with the next rising edge of the timer clock, preventing a race condition from corrupting the captured value.
+    </div>
+  </div>
+
+  <!-- MCQ 6 -->
+  <div class="mcq-card" id="mcq6">
+    <div class="mcq-q">
+      <span class="mcq-number">M6</span>
+      <span class="mcq-text">For the ADC10, conversion requires how many ADC10CLK cycles?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq6',this,'a')">A) 10</div>
+      <div class="opt" onclick="checkMCQ('mcq6',this,'b')">B) 16</div>
+      <div class="opt correct-ans" data-correct="c" onclick="checkMCQ('mcq6',this,'c')">C) 13</div>
+      <div class="opt" onclick="checkMCQ('mcq6',this,'d')">D) 8</div>
+    </div>
+    <div class="mcq-explain" id="mcq6-exp">
+      <strong>Answer: C — 13 ADC10CLK cycles.</strong> After the high-to-low SAMPCON transition, the analog-to-digital conversion requires exactly 13 ADC10CLK cycles.
+    </div>
+  </div>
+
+  <!-- MCQ 7 -->
+  <div class="mcq-card" id="mcq7">
+    <div class="mcq-q">
+      <span class="mcq-number">M7</span>
+      <span class="mcq-text">Which is NOT a valid ADC10 clock source?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq7',this,'a')">A) SMCLK</div>
+      <div class="opt" onclick="checkMCQ('mcq7',this,'b')">B) MCLK</div>
+      <div class="opt" onclick="checkMCQ('mcq7',this,'c')">C) ADC10OSC</div>
+      <div class="opt correct-ans" data-correct="d" onclick="checkMCQ('mcq7',this,'d')">D) INCLK</div>
+    </div>
+    <div class="mcq-explain" id="mcq7-exp">
+      <strong>Answer: D — INCLK.</strong> ADC10CLK sources are SMCLK, MCLK, ACLK, and the internal ADC10OSC. INCLK is a Timer_A external input and is not a valid ADC10 clock source.
+    </div>
+  </div>
+
+  <!-- MCQ 8 -->
+  <div class="mcq-card" id="mcq8">
+    <div class="mcq-q">
+      <span class="mcq-number">M8</span>
+      <span class="mcq-text">VR+ = 3 V, VR− = 1.5 V, Vin = 2.25 V. What is the ADC10 output in decimal?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq8',this,'a')">A) 512</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq8',this,'b')">B) 512 (≈ 0x200)</div>
+      <div class="opt" onclick="checkMCQ('mcq8',this,'c')">C) 341</div>
+      <div class="opt" onclick="checkMCQ('mcq8',this,'d')">D) 768</div>
+    </div>
+    <div class="mcq-explain" id="mcq8-exp">
+      <strong>Answer: B — 512.</strong> NADC = 1023 × (2.25 − 1.5)/(3 − 1.5) = 1023 × 0.75/1.5 = 1023 × 0.5 = 511.5 ≈ <strong>512</strong>.
+    </div>
+  </div>
+
+  <!-- MCQ 9 -->
+  <div class="mcq-card" id="mcq9">
+    <div class="mcq-q">
+      <span class="mcq-number">M9</span>
+      <span class="mcq-text">After each DTC transfer, the internal address pointer is incremented by:</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq9',this,'a')">A) 1</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq9',this,'b')">B) 2</div>
+      <div class="opt" onclick="checkMCQ('mcq9',this,'c')">C) 4</div>
+      <div class="opt" onclick="checkMCQ('mcq9',this,'d')">D) 10</div>
+    </div>
+    <div class="mcq-explain" id="mcq9-exp">
+      <strong>Answer: B — 2.</strong> ADC10 results are 16-bit words stored in word-addressed memory. After each DTC transfer the pointer increments by 2 (bytes), and the transfer counter decrements by 1.
+    </div>
+  </div>
+
+  <!-- MCQ 10 -->
+  <div class="mcq-card" id="mcq10">
+    <div class="mcq-q">
+      <span class="mcq-number">M10</span>
+      <span class="mcq-text">UCBRx for fBRCLK = 500 kHz, Baud = 38400 (low-frequency mode) is:</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq10',this,'a')">A) 12</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq10',this,'b')">B) 13</div>
+      <div class="opt" onclick="checkMCQ('mcq10',this,'c')">C) 14</div>
+      <div class="opt" onclick="checkMCQ('mcq10',this,'d')">D) 10</div>
+    </div>
+    <div class="mcq-explain" id="mcq10-exp">
+      <strong>Answer: B — 13.</strong> N = 500000/38400 = 13.02. UCBRx = INT(N) = 13.
+    </div>
+  </div>
+
+  <!-- MCQ 11 -->
+  <div class="mcq-card" id="mcq11">
+    <div class="mcq-q">
+      <span class="mcq-number">M11</span>
+      <span class="mcq-text">In UART idle-line multiprocessor format, an idle line is detected when at least how many continuous 1s (marks) are received after the stop bit?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq11',this,'a')">A) 8</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq11',this,'b')">B) 10</div>
+      <div class="opt" onclick="checkMCQ('mcq11',this,'c')">C) 7</div>
+      <div class="opt" onclick="checkMCQ('mcq11',this,'d')">D) 16</div>
+    </div>
+    <div class="mcq-explain" id="mcq11-exp">
+      <strong>Answer: B — 10.</strong> An idle line is detected when 10 or more continuous marks (logic 1s) are received after the stop bit of a character. The first character received after an idle period is treated as an address character.
+    </div>
+  </div>
+
+  <!-- MCQ 12 -->
+  <div class="mcq-card" id="mcq12">
+    <div class="mcq-q">
+      <span class="mcq-number">M12</span>
+      <span class="mcq-text">In I2C 10-bit addressing, the first byte contains:</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq12',this,'a')">A) 11110b + 8 LSBs of address + R/W</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq12',this,'b')">B) 11110b + 2 MSBs of 10-bit address + R/W</div>
+      <div class="opt" onclick="checkMCQ('mcq12',this,'c')">C) 8 LSBs of address only</div>
+      <div class="opt" onclick="checkMCQ('mcq12',this,'d')">D) The full 10-bit address + R/W</div>
+    </div>
+    <div class="mcq-explain" id="mcq12-exp">
+      <strong>Answer: B.</strong> The first byte in 10-bit I2C addressing is: 11110 (5 bits) + two MSBs of the 10-bit address + R/W bit = 8 bits total. The remaining 8 LSBs are sent in the second byte.
+    </div>
+  </div>
+
+  <!-- MCQ 13 -->
+  <div class="mcq-card" id="mcq13">
+    <div class="mcq-q">
+      <span class="mcq-number">M13</span>
+      <span class="mcq-text">Four I2C devices simultaneously transmit: 00111011, 00111010, 00111000, 00111001. Which wins arbitration?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq13',this,'a')">A) Device 1 (00111011)</div>
+      <div class="opt" onclick="checkMCQ('mcq13',this,'b')">B) Device 2 (00111010)</div>
+      <div class="opt correct-ans" data-correct="c" onclick="checkMCQ('mcq13',this,'c')">C) Device 3 (00111000)</div>
+      <div class="opt" onclick="checkMCQ('mcq13',this,'d')">D) Device 4 (00111001)</div>
+    </div>
+    <div class="mcq-explain" id="mcq13-exp">
+      <strong>Answer: C — Device 3 (00111000).</strong> I2C uses open-drain wired-AND arbitration. Any device that tries to send a 1 while the bus is 0 (another is sending 0) detects a collision and backs off. The device with the <strong>lowest binary value</strong> wins. 00111000 = 0x38 is the lowest.
+    </div>
+  </div>
+
+  <!-- MCQ 14 -->
+  <div class="mcq-card" id="mcq14">
+    <div class="mcq-q">
+      <span class="mcq-number">M14</span>
+      <span class="mcq-text">The LIN synchronisation byte value is:</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq14',this,'a')">A) 0xAA</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq14',this,'b')">B) 0x55</div>
+      <div class="opt" onclick="checkMCQ('mcq14',this,'c')">C) 0xFF</div>
+      <div class="opt" onclick="checkMCQ('mcq14',this,'d')">D) 0x00</div>
+    </div>
+    <div class="mcq-explain" id="mcq14-exp">
+      <strong>Answer: B — 0x55.</strong> In LIN communication, the synch byte is 0x55 (01010101 binary), which is used by slave nodes to measure the bit time of the master and synchronise their baud rate generators.
+    </div>
+  </div>
+
+  <!-- MCQ 15 -->
+  <div class="mcq-card" id="mcq15">
+    <div class="mcq-q">
+      <span class="mcq-number">M15</span>
+      <span class="mcq-text">In Timer_A up/down mode, the TACCR0 CCIFG flag is set when the counter transitions from:</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq15',this,'a')">A) 0 to 1</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq15',this,'b')">B) TACCR0−1 to TACCR0</div>
+      <div class="opt" onclick="checkMCQ('mcq15',this,'c')">C) TACCR0 to TACCR0−1</div>
+      <div class="opt" onclick="checkMCQ('mcq15',this,'d')">D) 0FFFFh to 0</div>
+    </div>
+    <div class="mcq-explain" id="mcq15-exp">
+      <strong>Answer: B.</strong> In up/down mode, TACCR0 CCIFG is set on the upward count when the counter reaches TACCR0, i.e., the transition (TACCR0−1)→TACCR0. TAIFG is set at the bottom (0001h→0000h).
+    </div>
+  </div>
+
+  <!-- MCQ 16 -->
+  <div class="mcq-card" id="mcq16">
+    <div class="mcq-q">
+      <span class="mcq-number">M16</span>
+      <span class="mcq-text">Which statement about the C2000 CLA (Control Law Accelerator) is correct?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq16',this,'a')">A) It executes instructions in series with the C28x CPU</div>
+      <div class="opt correct-ans" data-correct="b" onclick="checkMCQ('mcq16',this,'b')">B) It is a 32-bit floating point task-driven state machine running in parallel with the C28x</div>
+      <div class="opt" onclick="checkMCQ('mcq16',this,'c')">C) It only supports fixed-point arithmetic</div>
+      <div class="opt" onclick="checkMCQ('mcq16',this,'d')">D) It shares the same instruction memory as the main CPU</div>
+    </div>
+    <div class="mcq-explain" id="mcq16-exp">
+      <strong>Answer: B.</strong> The CLA is a fully parallel 32-bit floating point hardware accelerator. It is a task-driven state machine that executes independently from the C28x CPU, effectively doubling computational throughput for control algorithms.
+    </div>
+  </div>
+
+  <!-- MCQ 17 -->
+  <div class="mcq-card" id="mcq17">
+    <div class="mcq-q">
+      <span class="mcq-number">M17</span>
+      <span class="mcq-text">In SPI, which signal is used to select which slave device the master communicates with?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq17',this,'a')">A) MOSI</div>
+      <div class="opt" onclick="checkMCQ('mcq17',this,'b')">B) MISO</div>
+      <div class="opt" onclick="checkMCQ('mcq17',this,'c')">C) SCLK</div>
+      <div class="opt correct-ans" data-correct="d" onclick="checkMCQ('mcq17',this,'d')">D) SS (Slave Select / Chip Select)</div>
+    </div>
+    <div class="mcq-explain" id="mcq17-exp">
+      <strong>Answer: D — SS (Slave Select).</strong> Each slave requires its own individual SS/CS line from the master. The master pulls the target slave's SS line low to begin communication. SCLK, MOSI, and MISO are shared across all devices.
+    </div>
+  </div>
+
+  <!-- MCQ 18 -->
+  <div class="mcq-card" id="mcq18">
+    <div class="mcq-q">
+      <span class="mcq-number">M18</span>
+      <span class="mcq-text">A smaller I2C pull-up resistor:</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt correct-ans" data-correct="a" onclick="checkMCQ('mcq18',this,'a')">A) Faster rise time, but more power consumption</div>
+      <div class="opt" onclick="checkMCQ('mcq18',this,'b')">B) Slower rise time, less power consumption</div>
+      <div class="opt" onclick="checkMCQ('mcq18',this,'c')">C) No effect on rise time</div>
+      <div class="opt" onclick="checkMCQ('mcq18',this,'d')">D) Increases the RC time constant</div>
+    </div>
+    <div class="mcq-explain" id="mcq18-exp">
+      <strong>Answer: A.</strong> The SDA/SCL lines have parasitic capacitance and the pull-up resistor forms an RC circuit. A smaller resistor → smaller RC time constant → faster rise → higher possible bit rates. But smaller R means more current flows whenever the line is pulled low, increasing power consumption.
+    </div>
+  </div>
+
+  <!-- MCQ 19 -->
+  <div class="mcq-card" id="mcq19">
+    <div class="mcq-q">
+      <span class="mcq-number">M19</span>
+      <span class="mcq-text">Which signal is NOT part of UART communication?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq19',this,'a')">A) TXD</div>
+      <div class="opt" onclick="checkMCQ('mcq19',this,'b')">B) RXD</div>
+      <div class="opt correct-ans" data-correct="c" onclick="checkMCQ('mcq19',this,'c')">C) CLK</div>
+      <div class="opt" onclick="checkMCQ('mcq19',this,'d')">D) Ground reference</div>
+    </div>
+    <div class="mcq-explain" id="mcq19-exp">
+      <strong>Answer: C — CLK.</strong> UART is an <em>asynchronous</em> protocol — there is no shared clock. Both devices must be pre-configured to the same baud rate. CLK is a feature of synchronous protocols like SPI and I2C.
+    </div>
+  </div>
+
+  <!-- MCQ 20 -->
+  <div class="mcq-card" id="mcq20">
+    <div class="mcq-q">
+      <span class="mcq-number">M20</span>
+      <span class="mcq-text">In the ADC10, when is it safe to modify ADC10SA (DTC start address)?</span>
+    </div>
+    <div class="options-grid">
+      <div class="opt" onclick="checkMCQ('mcq20',this,'a')">A) Any time, writes take effect immediately</div>
+      <div class="opt" onclick="checkMCQ('mcq20',this,'b')">B) Only when the reference is off</div>
+      <div class="opt correct-ans" data-correct="c" onclick="checkMCQ('mcq20',this,'c')">C) Only after clearing ENC and confirming BUSY = 0</div>
+      <div class="opt" onclick="checkMCQ('mcq20',this,'d')">D) Only in repeat-single-channel mode</div>
+    </div>
+    <div class="mcq-explain" id="mcq20-exp">
+      <strong>Answer: C.</strong> The DTC must not be reconfigured while conversions are active. Clear ENC (BIC #ENC, &ADC10CTL0), poll the BUSY flag until it is 0, then safely write to ADC10SA and ADC10DTC1.
+    </div>
+  </div>
+
+</div><!-- end tab-mcq -->
+</main>
+
+<script>
+  let attempted = 0, correct = 0;
+
+  function showTab(tab) {
+    document.getElementById('tab-four').classList.toggle('hidden', tab !== 'four');
+    document.getElementById('tab-mcq').classList.toggle('hidden', tab !== 'mcq');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const idx = tab === 'four' ? 0 : 1;
+    document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  }
+
+  function toggle(card) {
+    card.classList.toggle('open');
+  }
+
+  function checkMCQ(id, el, chosen) {
+    const card = document.getElementById(id);
+    if (card.dataset.answered) return;
+    card.dataset.answered = '1';
+
+    const opts = card.querySelectorAll('.opt');
+    const correctVal = card.querySelector('[data-correct]').dataset.correct;
+
+    opts.forEach(o => { o.onclick = null; });
+
+    attempted++;
+    if (chosen === correctVal) {
+      el.classList.add('correct');
+      correct++;
+    } else {
+      el.classList.add('wrong');
+      opts.forEach(o => {
+        const match = o.getAttribute('onclick') || '';
+        // highlight correct
+      });
+      // highlight correct option
+      card.querySelector('[data-correct]').classList.add('correct');
+    }
+
+    // remove data-correct attr after reveal
+    document.getElementById(id + '-exp').classList.add('show');
+    updateScore();
+  }
+
+  function updateScore() {
+    document.getElementById('score-display').textContent = correct + ' / ' + attempted;
+  }
+
+  function resetMCQ() {
+    attempted = 0; correct = 0;
+    updateScore();
+    document.querySelectorAll('.mcq-card').forEach(card => {
+      delete card.dataset.answered;
+      card.querySelectorAll('.opt').forEach(o => {
+        o.classList.remove('correct', 'wrong');
+        // restore onclick
+        const id = card.id;
+        const letter = o.textContent.trim()[0].toLowerCase();
+        o.onclick = () => checkMCQ(id, o, letter);
+      });
+      const expEl = document.getElementById(card.id + '-exp');
+      if (expEl) expEl.classList.remove('show');
+    });
+  }
+
+  // fix opt onclick bindings properly on load
+  document.querySelectorAll('.mcq-card').forEach(card => {
+    const opts = card.querySelectorAll('.opt');
+    const letters = ['a','b','c','d'];
+    opts.forEach((o, i) => {
+      o.onclick = null;
+      const letter = letters[i];
+      const id = card.id;
+      o.setAttribute('onclick', `checkMCQ('${id}',this,'${letter}')`);
+    });
+  });
+</script>
+</body>
+</html>
